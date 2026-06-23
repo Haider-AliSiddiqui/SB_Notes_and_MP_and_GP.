@@ -3,7 +3,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { 
   Box, 
   Button, 
@@ -20,14 +19,7 @@ const HomePage = () => {
   return (
     <Box
       sx={{
-        background: "linear-gradient(-45deg, #0284c7, #0f766e, #0284c7, #0f766e)",
-        backgroundSize: "400% 400%",
-        animation: "gradientShift 5s ease infinite",
-        "@keyframes gradientShift": {
-          "0%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
-          "100%": { backgroundPosition: "0% 50%" },
-        },
+        background: "#EBF6F5",
         color: "white",
         pt: { xs: 2, md: 3 },
         pb: { xs: 20, md: 30 },
@@ -83,6 +75,7 @@ const HomePage = () => {
             <Typography
               fontSize={{ xs: 20, md: 24 }}
               fontWeight="bold"
+              color="#168c57"
               sx={{
                 animation: 'fadeInUp 1s ease-out 0.2s both',
                 '@keyframes fadeInUp': {
@@ -99,61 +92,7 @@ const HomePage = () => {
             >
               ExamPrep Hub
             </Typography>
-            <Typography
-              fontSize={{ xs: 12, md: 15 }}
-              variant="caption"
-              sx={{
-                opacity: 0.8,
-                animation: 'fadeInUp 1s ease-out 0.4s both',
-                '@keyframes fadeInUp': {
-                  '0%': {
-                    opacity: 0,
-                    transform: 'translateY(30px)',
-                  },
-                  '100%': {
-                    opacity: 1,
-                    transform: 'translateY(0)',
-                  },
-                },
-              }}
-            >
-              Study Materials Platform
-            </Typography>
           </Box>
-        </Box>
-
-        <Box display="flex" alignItems="center" gap={1} flexDirection={{ xs: 'column', md: 'row' }}>
-          <Link href="/login" passHref>
-            <Button
-              sx={{
-                color: "#FFFFFFE6",
-                fontSize: { xs: "12px", md: "14px" },
-                fontFamily: "sans-serif",
-                padding: { xs: "8px 12px", md: "10px 16px" },
-                bgcolor: { xs: "rgba(255,255,255,0.2)", md: "transparent" },
-                border: { xs: "1px solid rgba(255,255,255,0.5)", md: "none" },
-                hover: {
-                  backgroundColor: "rgba(255,255,255,0.1)",
-                },
-              }}
-            >
-              Login
-            </Button>
-          </Link>
-          <Chip
-            icon={<LocationOnIcon />}
-            label="Pakistan"
-            sx={{
-              bgcolor: "rgba(255,255,255,0.15)",
-              color: "white",
-              cursor: "pointer",
-              fontSize: { xs: 12, md: 14 },
-              fontFamily: "sans-serif",
-              backgroundColor: "#FFFFFF33",
-              padding: { xs: "16px 12px", md: "20px 16px" },
-              hover: { backgroundColor: "#FFFFFF55" },
-            }}
-          />
         </Box>
       </Box>
 
@@ -161,14 +100,14 @@ const HomePage = () => {
       <Box textAlign="center" maxWidth={800} mx="auto" px={{ xs: 2, md: 0 }}>
         <Chip
           icon={<FiberManualRecordIcon />}
-          label="Class 9-12 Materials"
+          label="Pakistan Board — Classes 9 to 12"
           sx={{
             mb: 3,
-            bgcolor: "rgba(255,255,255,0.15)",
+            bgcolor: "#D6F5E2",
             fontSize: { xs: 12, md: 14 },
             fontFamily: "sans-serif",
             padding: { xs: "6px 12px", md: "8px 16px" },
-            color: "#FFFFFFE6",
+            color: "#576E46",
           }}
         />
 
@@ -178,7 +117,6 @@ const HomePage = () => {
           mb={2}
           sx={{
             fontSize: { xs: 32, md: 48 },
-            color: "#FFFFFF",
             fontFamily: "sans-serif",
             animation: 'fadeInUp 1s ease-out',
             '@keyframes fadeInUp': {
@@ -193,19 +131,78 @@ const HomePage = () => {
             },
           }}
         >
-          Find Study Notes
+          <Box component="span" sx={{ color: "#1e293b" }}>
+            Prepare Smart, 
+          </Box>
+          <Box component="span" sx={{ color: "#576e46" }}>
+            Score High
+          </Box>
         </Typography>
 
         <Typography sx={{
           opacity: 0.9, mb: 6,
-          color: "#CCFBF1",
+          color: "#4b5563",
           fontFamily: "sans-serif",
           margin: { xs: '0 16px 40px', md: '0 96px 40px' },
-          fontSize: { xs: '14px', md: '16px' },
+          fontSize: { xs: '17px', md: '20px' },
         }}>
-          Access notes for classes 9 to 12
+          Get Notes, Guess Papers &amp; Past Papers for Classes 9–12
         </Typography>
+
+        {/* Stats */}
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            gap: { xs: 5, md: 10 },
+            justifyContent: "center",
+            alignItems: "center",
+            mb: { xs: 6, md: 0 },
+          }}
+        >
+          <Box sx={{ textAlign: "center" }}>
+            <Typography sx={{ fontSize: { xs: 26, md: 30 }, fontWeight: "bold", color: "#148A55" }}>
+              500+
+            </Typography>
+            <Typography sx={{ fontSize: { xs: 14, md: 16 }, color: "#94a3b8" }}>Notes</Typography>
+          </Box>
+
+          <Box
+            sx={{
+              width: { xs: "70%", md: 1 },
+              height: { xs: 1, md: "auto" },
+              borderLeft: { xs: "none", md: "1px solid rgba(255,255,255,0.15)" },
+              borderTop: { xs: "1px solid rgba(255,255,255,0.15)", md: "none" },
+              mx: { xs: 0, md: 0 },
+            }}
+          />
+
+          <Box sx={{ textAlign: "center" }}>
+            <Typography sx={{ fontSize: { xs: 26, md: 30 }, fontWeight: "bold", color: "#148A55" }}>
+              200+
+            </Typography>
+            <Typography sx={{ fontSize: { xs: 14, md: 16 }, color: "#94a3b8" }}>Past Papers</Typography>
+          </Box>
+
+          <Box
+            sx={{
+              width: { xs: "70%", md: 1 },
+              height: { xs: 1, md: "auto" },
+              borderLeft: { xs: "none", md: "1px solid rgba(255,255,255,0.15)" },
+              borderTop: { xs: "1px solid rgba(255,255,255,0.15)", md: "none" },
+              mx: { xs: 0, md: 0 },
+            }}
+          />
+
+          <Box sx={{ textAlign: "center" }}>
+            <Typography sx={{ fontSize: { xs: 26, md: 30 }, fontWeight: "bold", color: "#148A55" }}>
+              50k+
+            </Typography>
+            <Typography sx={{ fontSize: { xs: 14, md: 16 }, color: "#94a3b8" }}>Students</Typography>
+          </Box>
+        </Box>
       </Box>
+
       
       {/* <Stack marginTop={16} direction="column" spacing={2} alignItems="center">
         <Link href="/class9" style={{ textDecoration: "none" }}>
